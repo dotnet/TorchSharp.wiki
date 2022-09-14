@@ -48,7 +48,7 @@ For efficient memory management, the model should be created on the CPU before l
 
 #### Saving a TorchSharp format model in Python
 
-If the model starts out in Python, there's a simple script that allows you to use code that is very similar to the Pytorch API to save models to the TorchSharp format. Rather than placing this trivial script in a Python package and publishing it, we choose to just refer you to the script file itself, [exportsd.py](../src/Python/exportsd.py), which has all the necessary code.
+If the model starts out in Python, there's a simple script that allows you to use code that is very similar to the Pytorch API to save models to the TorchSharp format. Rather than placing this trivial script in a Python package and publishing it, we choose to just refer you to the script file itself, [exportsd.py](../blob/main/src/Python/exportsd.py), which has all the necessary code.
 
 ```Python
 f = open("model_weights.dat", "wb")
@@ -58,7 +58,7 @@ f.close()
 
 #### Loading a TorchSharp format model in Python
 
-If the model starts out in TorchSharp, there's also a simple script that allows you to load TorchSharp models in Python. All the necessary code can be found in [importsd.py](../src/Python/importsd.py). And there is an example for using the script:
+If the model starts out in TorchSharp, there's also a simple script that allows you to load TorchSharp models in Python. All the necessary code can be found in [importsd.py](../blob/main/src/Python/importsd.py). And there is an example for using the script:
 
 ```Python
 f = open("model_weights.dat", "rb")
@@ -66,7 +66,7 @@ model.load_state_dict(importsd.load_state_dict(f))
 f.close()
 ```
 
-Also, you can check [TestSaveSD.cs](../test/TorchSharpTest/TestSaveSD.cs) and [pyimporttest.py](../test/TorchSharpTest/pyimporttest.py) for more examples.
+Also, you can check [TestSaveSD.cs](../blob/main/test/TorchSharpTest/TestSaveSD.cs) and [pyimporttest.py](../blob/main/test/TorchSharpTest/pyimporttest.py) for more examples.
 
 ## Loading TorchScript Modules
 
