@@ -1,4 +1,3 @@
-## Saving and Restoring Model Weights and Buffers
 
 There are typically two kinds of state in a model -- parameters, which contain trained weights, and buffers, which contain data that is not trained, but still essential for the functioning of the model. Both should generally be saved and loaded when serializing models.
 
