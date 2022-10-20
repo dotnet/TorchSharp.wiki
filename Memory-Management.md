@@ -293,14 +293,3 @@ This is particularly useful in one-line functions and properties, such as in thi
 public override Tensor entropy() => 
     torch.WrappedTensorDisposeScope(() => ((scale / alpha).log() + (1 + alpha.reciprocal())));
 ```
-
-
-## Links and resources
-
-These articles might give you ides about techniques to use to analyse memory. The code is in python but generally will translate across:
-
-* https://gitmemory.com/issue/pytorch/pytorch/31252/565550016
-
-* https://discuss.pytorch.org/t/how-to-debug-causes-of-gpu-memory-leaks/6741
-
-* https://discuss.pytorch.org/t/i-run-out-of-memory-after-a-certain-amount-of-batches-when-training-a-resnet18/1911
