@@ -48,7 +48,7 @@ torch.ones(3,3).ToString(TensorStringStyle.Numpy)
  [1 1 1]]
 ```
 
-It's not a huge difference between the latter two, by any means. However, the difference is clearer when there are more than two dimensions:
+There is not a huge difference between the latter two, by any means. However, the difference is clearer when there are more than two dimensions:
 
 
 ```C#
