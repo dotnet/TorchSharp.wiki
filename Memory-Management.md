@@ -1,5 +1,5 @@
 
-Three approaches are available for memory management. Technique 1 is the default and simplest way to program. It is the recommended starting point.
+Three approaches are available for memory management. Technique 1 is the default and simplest way to program. It is the recommended starting point, but as your code grows in size and complexity, and as your training data sets move in the direction of "huge," it will become important to go beyond that. Even if you decide to go with technique 3 right away, it is useful to read through the entire document to understand the motivation for it.
 
 - If having trouble with CPU memory you may have to resort to technique 2 or 3.
 
