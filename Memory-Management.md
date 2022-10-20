@@ -290,8 +290,8 @@ public static Tensor WrappedTensorDisposeScope(Func<Tensor> expr)
 This is particularly useful in one-line functions and properties, such as in this example from the the Pareto distribution class:
 
 ```C#
-public override Tensor entropy() => torch.WrappedTensorDisposeScope(() => ((scale / alpha).log() + (1 + alpha.reciprocal())));
-
+public override Tensor entropy() => 
+    torch.WrappedTensorDisposeScope(() => ((scale / alpha).log() + (1 + alpha.reciprocal())));
 ```
 
 
