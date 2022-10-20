@@ -147,7 +147,7 @@ This approach, which was added in TorchSharp 0.95.4, makes it easier to dispose 
 
 👍 Temporaries __are__ covered by this approach.
 
-👎 You don't have fine-grained control over when each tensor is reclaimed. All tensors created while a scope is in effect are disposed at once.
+👎 You don't have fine-grained control over when each tensor is reclaimed. All tensors created while a scope is in effect are disposed at once. (This is only partially true -- you can detach a tensor from the dispose scope and explicitly call Dispose(), but that's an odd thing to do in most situations.)
 
 👎 It's a new code pattern, not widely used with other libraries.
 
