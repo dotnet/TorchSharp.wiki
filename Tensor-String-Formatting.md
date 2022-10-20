@@ -129,7 +129,7 @@ torch.randn(3,100).jlstr(width:100)
    -0.13793 -0.62087   0.6404 -0.62104  0.73969 -0.58039 0.75774 -0.67249 -0.42547  0.30504 0.32416 ...
 ```
 
-Finally, the culture info is what you'd think -- a way to localize how data is presented.
+The culture info argument is what you'd think -- a way to localize how data is presented.
 
 ```C#
 torch.randn(3,3).str()
