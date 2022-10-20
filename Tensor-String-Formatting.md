@@ -121,7 +121,7 @@ torch.randn(3,100).jlstr(width:550)
 you get something like this:
 
 ```C#
-torch.randn(3,100).jlstr(width:150)
+torch.randn(3,100).jlstr(width:100)
 
 [3x100], type = Float32, device = cpu
     0.38575  0.14682  -1.3343  0.97528  0.16269  0.20911 -1.0213   1.7619  0.42714  -1.2133  1.1741 ...
