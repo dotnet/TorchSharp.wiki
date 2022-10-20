@@ -4,7 +4,7 @@ In this section, we will host online some of the documentation for TorchSharp. T
 
 ### Tutorial Articles
 
-[Formatting Tensor Strings])(./Tensor-String-Formatting)
+[Formatting Tensor Strings](./Tensor-String-Formatting)
 
 [Creating Your Own TorchSharp Modules](./Creating-Your-Own-TorchSharp-Modules)
 
