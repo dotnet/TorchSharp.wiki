@@ -159,3 +159,12 @@ torch.randn(3,3).str(newLine: "|\n")
 ```
 
 That particular example makes no sense (to me), but it hopefully demonstrates how the newLine string is used.
+
+Note: if you are using TorchSharp in a notebook, you need to add these lines to the beginning of the notebook, in addition to all the TorchSharp usings:
+
+```C#
+using Microsoft.DotNet.Interactive.Formatting;
+
+Formatter.SetPreferredMimeTypesFor(typeof(torch.Tensor), "text/plain");
+Formatter.Register<torch.Tensor>((torch.Tensor x) => x.ToString(TorchSharp.TensorStringStyle.Default));
+```
