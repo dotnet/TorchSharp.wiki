@@ -37,12 +37,23 @@ A custom module is created by deriving a subclass from torch.nn.Module<T...,TRes
                 return lin2.forward(x);
             }
 
+            protected override void Dispose(bool disposing)
+            {
+                if (disposing) {
+                    lin1.Dispose();
+                    lin2.Dispose();
+                }
+                base.Dispose(disposing);
+            }
+
             private Module lin1;
             private Module lin2;
         }
 ```
 
 Note that the field names in the module class correspond to the names that were passed in to the Sequential constructor in the earlier section.
+
+Also note that each Module must override `Dispose(bool disposing)` and call `Dispose()` on all submodules when `disposing==true`. To avoid unnecessarily long examples, we will omit module disposal in the following code snippets.
 
 Custom modules should always call `RegisterComponents()` once all submodules and buffers (see discussion later in this document) have been created. This will register the modules and its parameters with the native runtime, which is essential for it to function correctly. For this to work properly, each submodule should have its own private field (**not** property) in the class. The only exception are submodules that do not have trainable weights, such as activation functions like ReLU or tanh.
 
