@@ -73,7 +73,7 @@ Starting with release 0.96.9, you can load TorchScript modules and functions tha
 
 The use of TorchScript is described in a separate article: [TorchScript](./TorchScript)
 
-** Sharing Optimizer State between PyTorch and TorchSharp
+*** Sharing Optimizer State between PyTorch and TorchSharp
 
 Starting with version 0.99.4, it is possible to export optimizer state in PyTorch and load it in TorchSharp (but not the other way around). In order to make this work, you need to take great care to make sure that the optimizer loading the state in TorchSharp is created the exact same way as the original optimizer in PyTorch. 
 
