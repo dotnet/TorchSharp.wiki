@@ -72,3 +72,50 @@ Also, you can check [TestSaveSD.cs](../blob/main/test/TorchSharpTest/TestSaveSD.
 Starting with release 0.96.9, you can load TorchScript modules and functions that have been either traced or scripted in Pytorch. It is, however, not yet possible to create a TorchScript module from scratch using TorchSharp. 
 
 The use of TorchScript is described in a separate article: [TorchScript](./TorchScript)
+
+## Sharing Optimizer State between PyTorch and TorchSharp
+
+Starting with version 0.99.4, it is possible to export optimizer state in PyTorch and load it in TorchSharp (but not the other way around). In order to make this work, you need to take great care to make sure that the optimizer loading the state in TorchSharp is created the exact same way as the original optimizer in PyTorch. 
+
+This means that the same parameters are passed to the constructor, in the same order, that all parameter groups are created in the same order, and with the exact same parameters. Anything else will result in a runtime error (at best) or corrupt data (at worst).
+
+The 'exportsd.py' file used to export model data, i.e. weights and buffers, is also used to export optimizer state. Each supported optimizer has a `save_xxx(optimizer,stream)` function that takes a specific optimizer kind and saves its state.
+
+These functions are:
+
+```Python
+save_sgd(optim, stream)
+save_adadelta(optim, stream)
+save_adagrad(optim, stream)
+save_adam(optim, stream)
+save_adamax(optim, stream)
+save_adamw(optim, stream)
+save_asgd(optim, stream)
+save_nadam(optim, stream)
+save_radam(optim, stream)
+save_rprop(optim, stream)
+save_rmsprop(optim, stream)
+```
+
+An example of how to use these:
+
+```Python
+optim = torch.optim.Adam(lin1.parameters(), lr=0.001, betas=(0.8, 0.9))
+optim.add_param_group({'params': lin2.parameters(), 'lr': 0.01, 'betas' : (0.7, 0.79), 'amsgrad': True})
+
+[...]
+
+f = open("adam_state.dat", "wb")
+exportsd.save_adam(optim, f)
+f.close()
+```
+
+```C#
+var pgs = new Adam.ParamGroup[] {new (lin1.parameters()), new (lin2.parameters())};
+
+var optimizer = torch.optim.Adam(pgs, 0.00004f);
+optimizer.load_state_dict("adam_state.dat");
+
+```
+
+Note that there is no support for saving or loading state for LBFGS optimizers, which are implemented entirely in native code. It is possible that a future managed code implementation of LBFGS will be done, in which case we will add support for state sharing.
