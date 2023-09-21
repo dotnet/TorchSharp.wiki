@@ -43,7 +43,9 @@ __Note__: Even with this approach, it is a good idea to place a call to `GC.Coll
 
 It is important to understand that all TorchSharp "tensors" (type Tensor) are actually "tensor aliases", referring to a C++ tensor. When a C++ tensor is created and returned to .NET as a tensor alias, and the reference count on the C++ tensor is incremented. When you call `Dispose()` on the TorchSharp tensor alias (that is, type Tensor), it is decremented. If the tensor alias is finalized instead, the decrement happens implicitly.
 
-To enable this technique, all operations that return one or more TorchSharp `Tensor`s should return "fresh" Tensor aliases (though that doesn't always mean freshly copied C++ tensors). This used to be true even for in-place, destructive operations like `add_()`, which overwrites the underlying native tensor with data. However, starting with v0.100.5, in-place operations are expected to return the same .NET instance as `this`. The problem with the old regime was that it had the potential of incrementing the reference count and keeping tensors alive longer than necessary. After the change, the old behavior can be enforced by adding a call to `alias()`:
+To enable this technique, all operations that return one or more TorchSharp `Tensor`s should return "fresh" Tensor aliases (though that doesn't always mean freshly copied C++ tensors). 
+
+This used to be true even for in-place, destructive operations like `add_()`, which overwrites the underlying native tensor with data. However, starting with v0.100.5, in-place operations are expected to return the same .NET instance as `this`. The problem with the old regime was that it had the potential of incrementing the reference count and keeping tensors alive longer than necessary. After the change, the old behavior can be enforced by adding a call to `alias()`:
 
 ```C#
 var t = a.add_(b).alias();
