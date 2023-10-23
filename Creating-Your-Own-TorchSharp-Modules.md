@@ -20,6 +20,8 @@ The non-generic version of Sequential is easy to use but limited can only string
 
 ## Sequential<T...>
 
+[Note: this feature is being introduced in v0.100.7]
+
 The generic version takes a number of different parameterized input types to its `forward` method and returns a parameterized type. In other words, it doesn't have to be tensors, and it does not have to be one in, one out.
 
 Furthermore, it does not assume that the sub-modules all take a tensor and return a tensor, but that means that the stringing-together of modules cannot be done in the generic class itself -- you have to derive your own custom module from it and override the `forward` method and then do the stringing-together logic in there.
