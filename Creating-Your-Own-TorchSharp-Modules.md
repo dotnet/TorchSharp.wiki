@@ -6,6 +6,8 @@ In the context of TorchSharp, it means the same as in PyTorch: the fundamental b
 
 For the most basic network architecture, which actually covers a surprising breadth, there is a simple way to create modules -- the 'Sequential' class. This class is created from a list of Modules (i.e. model components). When data is passed to the model in the form of a tensor, the Sequential instance will invoke each submodule in the order they were passed when the Sequential instance was created, passing the output from each layer to the next. The output of the final submodule will be the output of the Sequential instance.
 
+There is both a generic and a non-generic version of Sequential, which is the easiest to use and requires very little effort besides creating the sub-modules that are to be strung together:
+
 ```C#
 var seq = Sequential(("lin1", Linear(100, 10)), ("lin2", Linear(10, 5)));
 ...
@@ -14,7 +16,52 @@ seq.forward(some_data);
 
 There is no real performance reason to use Sequential instead of rolling your own custom module, but there is much less code to write. That said, if using a custom module (up next) is your preference, for whatever reason, that's what you should do. It can be useful to create a custom module first, debug it, and then convert to using Sequential.
 
-Sequential can only string together modules that take a single tensor and return a single tensor -- anything else needs to be a custom module.
+The non-generic version of Sequential is easy to use but limited can only string together modules that take a single tensor and return a single tensor. This covers a large number of situations, but not all. A custom module may be necessary, or you can use the generic version of Sequential, which is a sort-of custom module, and sort-of Sequential.
+
+## Sequential<T...>
+
+The generic version takes a number of different parameterized input types to its `forward` method and returns a parameterized type. In other words, it doesn't have to be tensors, and it does not have to be one in, one out.
+
+Furthermore, it does not assume that the sub-modules all take a tensor and return a tensor, but that means that the stringing-together of modules cannot be done in the generic class itself -- you have to derive your own custom module from it and override the `forward` method and then do the stringing-together logic in there.
+
+Since the types of the sub-modules aren't known, they have to be discovered at runtime, which can make the module a little bit slower. Here's an example of a derived class that takes two input tensors and expects its modules to be either a '(Tensor,Tensor) -> Tensor' or a `Tensor -> Tensor` module of any kind:
+
+```C#
+class SwitchSequential : Sequential<Tensor,Tensor,Tensor>
+{
+    internal SwitchSequential(params (string name, torch.nn.Module)[] modules) : base(modules)
+    {
+    }
+
+    internal SwitchSequential(params torch.nn.Module[] modules) : base(modules)
+    {
+    }
+
+    public override torch.Tensor forward(torch.Tensor x, torch.Tensor y)
+    {
+        using var _ = torch.NewDisposeScope();
+
+        var result = x.alias();
+
+        foreach (var layer in modules()) {
+            switch (layer) {
+            case torch.nn.Module<torch.Tensor, torch.Tensor, torch.Tensor> bl:
+                result = bl.call(result,y);
+                break;
+            case torch.nn.Module<torch.Tensor, torch.Tensor> m:
+                result = m.call(result);
+                break;
+            default:
+                throw new InvalidCastException($"Invalid module type in {nameof(SwitchSequential)}.");
+            }
+        }
+
+        return result.MoveToOuterDisposeScope();
+    }
+}
+```
+
+If may be slower than a fully custom module, and you still have to implement forward, and you have to rely on something as obscure as the module type to determine what to pass in, why use a generic Sequential at all? The primary reason is for translation of PyTorch code, where Sequential is sometimes overridden in this manner. In order to achieve some source code alignment, the generic Sequential can be useful.
 
 ## Custom Modules
 
