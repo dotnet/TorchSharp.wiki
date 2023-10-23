@@ -123,7 +123,7 @@ In other words, the following code is less memory efficient, because it delays r
         }
 ```
 
-## Using Sequential Inside A Custome Module
+## Using Sequential Inside a Custom Module
 
 Custom modules are often combined with Sequential, which is especially useful when building long chains of repetitive blocks inside a custom module. In the C# TorchSharp examples, VGG, MobileNet, and ResNet demonstrate this well. 
 
