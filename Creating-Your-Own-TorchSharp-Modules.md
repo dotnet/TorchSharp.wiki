@@ -63,7 +63,7 @@ class SwitchSequential : Sequential<Tensor,Tensor,Tensor>
 }
 ```
 
-If may be slower than a fully custom module, and you still have to implement forward, and you have to rely on something as obscure as the module type to determine what to pass in, why use a generic Sequential at all? The primary reason is for translation of PyTorch code, where Sequential is sometimes overridden in this manner. In order to achieve some source code alignment, the generic Sequential can be useful.
+If it may be slower than a fully custom module because of dynamic type checks, and you still have to implement forward, and you have to rely on something as obscure as the module type to determine what to pass in, then why use a generic Sequential? The primary reason is because the module has been translated of PyTorch code, where Sequential is sometimes overridden in this manner. In order to achieve some source code alignment, and high fidelity, the generic Sequential can be useful.
 
 ## Custom Modules
 
