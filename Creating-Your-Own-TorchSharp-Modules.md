@@ -288,9 +288,9 @@ Much like ModuleDict, ParameterDict is a dictionary of Parameter instances, whic
 
 ## Buffers
 
-Sometimes, a module needs to allocate tensor that are not trainable, i.e. their values are not modified during back-propagation. An example is a random dropout mask. These are referred to as 'buffers' as opposed to 'parameters' and are treated differently by `RegisterComponents()` -- even though they are not trainable, the native runtime still wants to know about them for other purposes, such as storing them to disk, so it is important to declare them in the module.
+Sometimes, a module needs to allocate tensor that are not meant to be modified during back-propagation. An example is a random dropout mask. These are referred to as 'buffers' as opposed to 'parameters' and are treated differently by `RegisterComponents()` -- even though they are not trainable, the native runtime still wants to know about them for other purposes, such as including them in a `state_dict()` call, so it is important to declare them in the module.
 
-Each buffer should be declared as a field of type 'Tensor' (not 'Parameter'). This will ensure that the buffer is registered properly when `RegisterComponents()` is called.
+Each buffer should be declared as a field of type `Tensor` (**not **`Parameter`). This will ensure that the buffer is registered properly when `RegisterComponents()` is called.
 
 
 ## Modules, 'children()' and 'named_children()'
