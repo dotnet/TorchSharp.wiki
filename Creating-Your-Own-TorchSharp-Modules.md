@@ -20,7 +20,7 @@ The non-generic version of Sequential is easy to use but limited can only string
 
 ## Sequential<T...>
 
-[Note: this feature is being introduced in v0.100.7]
+[Note: this feature was introduced in v0.100.7, released October 25, 2023]
 
 The generic version takes a number of different parameterized input types to its `forward` method and returns a parameterized type. In other words, it doesn't have to be tensors, and it does not have to be one in, one out.
 
