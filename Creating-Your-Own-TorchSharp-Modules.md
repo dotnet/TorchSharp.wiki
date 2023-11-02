@@ -45,7 +45,7 @@ class SwitchSequential : Sequential<Tensor,Tensor,Tensor>
 
         var result = x.alias();
 
-        foreach (var layer in modules()) {
+        foreach (var layer in children()) {
             switch (layer) {
             case torch.nn.Module<torch.Tensor, torch.Tensor, torch.Tensor> bl:
                 result = bl.call(result,y);
