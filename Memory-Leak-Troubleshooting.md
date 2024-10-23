@@ -1,5 +1,5 @@
 
-If you suspect that you are leaking memory this is your guide. First be sure to be familiar with the [Memory Management Techniques](./Memory-Management)).
+If you suspect that you are leaking memory this is your guide. First be sure to be familiar with the [Memory Management Techniques](./Memory-Management).
 
 ## Verifying you have a leak
 
